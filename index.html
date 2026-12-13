@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PumpScope — pump.fun Monitoring Dashboard</title>
+<meta name="description" content="Real-time pump.fun launch feed, bonding-curve progress, buy/sell flow, migration and PumpSwap liquidity monitoring.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Pump<span>Scope</span></h1>
+    <p class="sub">Real-time pump.fun launches · bonding curve · migration · PumpSwap liquidity</p>
+  </div>
+  <div class="head-actions">
+    <span id="status" class="status">connecting…</span>
+    <button id="pauseBtn" type="button">Pause</button>
+    <button id="refreshBtn" type="button">Refresh</button>
+  </div>
+</header>
+
+<section class="stats" aria-label="Summary">
+  <div><b id="statNew">—</b><small>new launches tracked</small></div>
+  <div><b id="statMigrated">—</b><small>PumpSwap pools seen</small></div>
+  <div><b id="statVol">—</b><small>tracked 1h volume</small></div>
+  <div><b id="statUpdated">—</b><small>last update</small></div>
+</section>
+
+<section class="controls" aria-label="Filters">
+  <label>Search <input id="q" type="search" placeholder="name, ticker or contract"></label>
+  <label>Min market cap $ <input id="minMcap" type="number" min="0" step="500" value="0"></label>
+  <label>Min 1h volume $ <input id="minVol" type="number" min="0" step="100" value="0"></label>
+  <label>Min curve % <input id="minCurve" type="number" min="0" max="100" step="5" value="0"></label>
+  <label>Sort
+    <select id="sort">
+      <option value="new">Newest</option>
+      <option value="mcap">Market cap</option>
+      <option value="vol">1h volume</option>
+      <option value="curve">Curve progress</option>
+      <option value="buys">Buys (5m)</option>
+    </select>
+  </label>
+  <label class="check"><input id="watchOnly" type="checkbox"> Watchlist only</label>
+  <label class="check"><input id="alertsOn" type="checkbox" checked> Volume alerts</label>
+</section>
+
+<main>
+  <section class="panel feed-panel">
+    <h2>Launch feed <small id="feedCount"></small></h2>
+    <div id="feed" class="feed"><p class="empty">Loading new pump.fun pools from GeckoTerminal…</p></div>
+  </section>
+
+  <aside>
+    <section class="panel">
+      <h2>🚀 Migrations / PumpSwap</h2>
+      <div id="migrations"><p class="empty">No PumpSwap pools in the current window yet.</p></div>
+    </section>
+    <section class="panel">
+      <h2>Buy / sell flow</h2>
+      <p class="hint" id="tradeHint">Select a token in the feed to load its live trades.</p>
+      <div id="trades"></div>
+    </section>
+    <section class="panel">
+      <h2>Watchlist</h2>
+      <div id="watchlist"><p class="empty">Star a token to watch it. Saved in this browser.</p></div>
+    </section>
+  </aside>
+</main>
+
+<div id="toasts" aria-live="polite"></div>
+
+<footer>
+  Data: <a href="https://www.geckoterminal.com/dex-api" target="_blank" rel="noopener">GeckoTerminal public API</a>
+  (new Solana pools, filtered to <code>pump-fun</code> / <code>pumpswap</code>), refreshed every 15s.
+  Bonding-curve % is an estimate: market cap ÷ ~$69k graduation threshold.
+  Market cap falls back to FDV when the API reports no market cap. Not financial advice.
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

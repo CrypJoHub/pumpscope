@@ -1,0 +1,48 @@
+:root{--bg:#0b0f14;--card:#141b24;--card2:#10161f;--ink:#e8eef4;--mut:#93a4b5;--acc:#ffb020;--good:#3ddc84;--bad:#ff5a5a;--line:#263241}
+*{box-sizing:border-box;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+a{color:var(--acc)}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding:26px 22px 10px;max-width:1280px;margin:auto}
+h1{margin:0;font-size:40px;letter-spacing:-.02em}h1 span{color:var(--acc)}
+.sub{margin:4px 0 0;color:var(--mut)}
+.head-actions{display:flex;gap:8px;align-items:center}
+button,input,select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px}
+button{cursor:pointer}button:hover{border-color:var(--acc)}
+.status{color:var(--good);font-size:13px}.status.err{color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:1280px;margin:14px auto;padding:0 22px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stats b{display:block;font-size:26px;color:var(--acc)}.stats small{color:var(--mut)}
+.controls{display:flex;gap:14px;flex-wrap:wrap;align-items:end;max-width:1280px;margin:auto;padding:6px 22px 14px}
+.controls label{display:flex;flex-direction:column;gap:4px;color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.controls .check{flex-direction:row;align-items:center;text-transform:none;font-size:14px;color:var(--ink);padding-bottom:9px}
+main{display:grid;grid-template-columns:1.7fr 1fr;gap:14px;max-width:1280px;margin:auto;padding:0 22px 20px;align-items:start}
+aside{display:flex;flex-direction:column;gap:14px}
+.panel{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:16px}
+.panel h2{margin:0 0 12px;font-size:17px}.panel h2 small{color:var(--mut);font-weight:400}
+.feed{display:flex;flex-direction:column;gap:10px}
+.token{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;cursor:pointer}
+.token:hover,.token.selected{border-color:var(--acc)}
+.token-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.token h3{margin:0;font-size:16px;word-break:break-word}
+.ticker{color:var(--acc)}
+.addr{color:var(--mut);font-size:12px;word-break:break-all}
+.star{background:none;border:none;font-size:19px;padding:0 2px;color:var(--mut)}
+.star.on{color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px;font-size:13px}
+.grid small{display:block;color:var(--mut);font-size:11px;text-transform:uppercase}
+.pos{color:var(--good)}.neg{color:var(--bad)}
+.curve{height:8px;background:#0b0f14;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-top:10px}
+.curve i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--good))}
+.curve-label{display:flex;justify-content:space-between;color:var(--mut);font-size:12px;margin-top:4px}
+.badge{display:inline-block;border:1px solid var(--good);color:var(--good);border-radius:99px;padding:0 8px;font-size:11px;margin-left:6px;vertical-align:2px}
+.badge.hot{border-color:var(--acc);color:var(--acc)}
+.links{margin-top:9px;font-size:13px;display:flex;gap:12px;flex-wrap:wrap}
+.empty,.hint{color:var(--mut)}
+.mig,.trade,.watch{border-top:1px solid var(--line);padding:9px 0;font-size:13px}
+.mig:first-child,.trade:first-child,.watch:first-child{border-top:none}
+.trade{display:flex;justify-content:space-between;gap:8px}
+.buy{color:var(--good)}.sell{color:var(--bad)}
+#toasts{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px;z-index:10;max-width:min(360px,90vw)}
+.toast{background:var(--card);border:1px solid var(--acc);border-radius:10px;padding:11px 13px;box-shadow:0 8px 30px rgba(0,0,0,.45)}
+footer{max-width:1280px;margin:auto;padding:0 22px 34px;color:var(--mut);font-size:13px}
+@media(max-width:900px){main{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}h1{font-size:32px}}
